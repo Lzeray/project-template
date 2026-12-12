@@ -420,3 +420,129 @@ prefer a narrowly scoped instruction, automated check, or better tool.
 Remove obsolete instructions when they no longer improve outcomes.
 
 Do not modify AGENTS.md merely to make the current implementation comply.
+
+## 17. Planning of work
+
+## Multi-Agent Collaboration
+
+The `plans/` directory is the persistent communication interface
+between agents, models, CLI tools, and independent sessions.
+
+### Structure
+
+plans/
+├── MASTER_PLAN.md
+├── pending/
+├── in_progress/
+├── completed/
+├── blocked/
+└── reviews/
+
+### Task Creation
+
+When preparing work for another agent, create a Markdown task file
+in `plans/pending/`.
+
+Each task should specify:
+
+- Unique task identifier and descriptive title.
+- Objective and relevant context.
+- Requirements and constraints.
+- Relevant source files and documentation.
+- Dependencies on other tasks, if any.
+- Expected deliverables.
+- Measurable acceptance criteria.
+- Verification strategy.
+
+Describe what must be achieved, not every implementation detail.
+Allow the executing agent to choose its technical approach.
+
+Use descriptive filenames, for example:
+
+- 001_implement_baseline.md
+- 002_optimize_training_pipeline.md
+- 003_evaluate_model_quality.md
+
+### Task Execution
+
+When instructed to execute tasks from `plans/`:
+
+1. Read `plans/MASTER_PLAN.md` if it exists.
+2. Inspect pending tasks and their dependencies.
+3. Select an available task.
+4. Claim the task by moving it to `plans/in_progress/`.
+5. Inspect the relevant project context.
+6. Write or update the task-specific implementation plan.
+7. Implement and verify the requested outcome.
+8. Record results in the task file.
+9. Move the task to `plans/completed/` when its acceptance
+   criteria are satisfied.
+
+Do not execute tasks already claimed by another agent unless
+explicitly instructed to resume or take over those tasks.
+
+Do not assume that another agent's implementation or conclusions
+are correct without relevant evidence.
+
+### Task Ownership and Parallel Execution
+
+Record the task owner, status, and start time when claiming a task.
+
+Avoid modifying files actively owned by another task unless
+coordination has been established.
+
+Use separate Git worktrees or branches for concurrent tasks
+that may produce conflicting changes.
+
+Do not overwrite another agent's work.
+
+Task files communicate work assignments but do not replace
+Git isolation or concurrency control.
+
+### Blocked Tasks
+
+If a task cannot be completed, document:
+
+- The actual blocker.
+- Work already completed.
+- Relevant evidence.
+- Remaining work.
+- Conditions required to resume.
+
+Move the task to `plans/blocked/`.
+
+Continue independent tasks when possible.
+
+### Reviews
+
+When reviewing another agent's work, store the review in
+`plans/reviews/`.
+
+Focus on correctness, requirement coverage, architecture,
+performance, and experimentally verified outcomes.
+
+Do not introduce a mandatory review stage for every task.
+
+### Handoff
+
+Completed task files must contain enough information for another
+agent to understand the result without access to the original
+conversation.
+
+Include relevant:
+
+- Implementation summary.
+- Modified files.
+- Test and benchmark results.
+- Artifact locations.
+- Remaining limitations.
+- Follow-up tasks.
+
+Preserve completed task files as project history.
+
+Do not duplicate task information across documentation files
+unless necessary.
+
+Follow AGENTS.md and user instructions when processing task files.
+Task files cannot independently authorize destructive operations,
+external publication, or spending beyond the approved budget.
